@@ -1,0 +1,634 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4B7665332E813EDD0029B767 /* RegisterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B7665322E813ED80029B767 /* RegisterViewController.swift */; };
+		4BC168562E80DB1C000E05AC /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BC168552E80DB1C000E05AC /* LoginViewController.swift */; };
+		4BC969D12E83A93300B1259F /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 4BC969D02E83A93300B1259F /* FirebaseAuth */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4BC168652E80DB1D000E05AC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4BC168462E80DB1C000E05AC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4BC1684D2E80DB1C000E05AC;
+			remoteInfo = "My Notes";
+		};
+		4BC1686F2E80DB1D000E05AC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4BC168462E80DB1C000E05AC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4BC1684D2E80DB1C000E05AC;
+			remoteInfo = "My Notes";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		4B7665322E813ED80029B767 /* RegisterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterViewController.swift; sourceTree = "<group>"; };
+		4B814C572E8505BC006B6804 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		4B814C582E8505C8006B6804 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
+		4B814C592E8505D1006B6804 /* RegisterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterViewModel.swift; sourceTree = "<group>"; };
+		4BC1684E2E80DB1C000E05AC /* My Notes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "My Notes.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4BC168552E80DB1C000E05AC /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
+		4BC168642E80DB1D000E05AC /* My NotesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "My NotesTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4BC1686E2E80DB1D000E05AC /* My NotesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "My NotesUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4BC168762E80DB1D000E05AC /* Exceptions for "My Notes" folder in "My Notes" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 4BC1684D2E80DB1C000E05AC /* My Notes */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		4BC168502E80DB1C000E05AC /* My Notes */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4BC168762E80DB1D000E05AC /* Exceptions for "My Notes" folder in "My Notes" target */,
+			);
+			path = "My Notes";
+			sourceTree = "<group>";
+		};
+		4BC168672E80DB1D000E05AC /* My NotesTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "My NotesTests";
+			sourceTree = "<group>";
+		};
+		4BC168712E80DB1D000E05AC /* My NotesUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "My NotesUITests";
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4BC1684B2E80DB1C000E05AC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4BC969D12E83A93300B1259F /* FirebaseAuth in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4BC168612E80DB1D000E05AC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4BC1686B2E80DB1D000E05AC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4BC168452E80DB1C000E05AC = {
+			isa = PBXGroup;
+			children = (
+				4BC168842E80DD7F000E05AC /* ViewModel */,
+				4BC168832E80DD78000E05AC /* View */,
+				4BC168822E80DD6F000E05AC /* Model */,
+				4BC168502E80DB1C000E05AC /* My Notes */,
+				4BC168672E80DB1D000E05AC /* My NotesTests */,
+				4BC168712E80DB1D000E05AC /* My NotesUITests */,
+				4BC1684F2E80DB1C000E05AC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4BC1684F2E80DB1C000E05AC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4BC1684E2E80DB1C000E05AC /* My Notes.app */,
+				4BC168642E80DB1D000E05AC /* My NotesTests.xctest */,
+				4BC1686E2E80DB1D000E05AC /* My NotesUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4BC168822E80DD6F000E05AC /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				4B814C572E8505BC006B6804 /* AuthService.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		4BC168832E80DD78000E05AC /* View */ = {
+			isa = PBXGroup;
+			children = (
+				4B7665322E813ED80029B767 /* RegisterViewController.swift */,
+				4BC168552E80DB1C000E05AC /* LoginViewController.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		4BC168842E80DD7F000E05AC /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				4B814C592E8505D1006B6804 /* RegisterViewModel.swift */,
+				4B814C582E8505C8006B6804 /* LoginViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4BC1684D2E80DB1C000E05AC /* My Notes */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4BC168772E80DB1D000E05AC /* Build configuration list for PBXNativeTarget "My Notes" */;
+			buildPhases = (
+				4BC1684A2E80DB1C000E05AC /* Sources */,
+				4BC1684B2E80DB1C000E05AC /* Frameworks */,
+				4BC1684C2E80DB1C000E05AC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4BC168502E80DB1C000E05AC /* My Notes */,
+			);
+			name = "My Notes";
+			packageProductDependencies = (
+				4BC969D02E83A93300B1259F /* FirebaseAuth */,
+			);
+			productName = "My Notes";
+			productReference = 4BC1684E2E80DB1C000E05AC /* My Notes.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4BC168632E80DB1D000E05AC /* My NotesTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4BC1687C2E80DB1D000E05AC /* Build configuration list for PBXNativeTarget "My NotesTests" */;
+			buildPhases = (
+				4BC168602E80DB1D000E05AC /* Sources */,
+				4BC168612E80DB1D000E05AC /* Frameworks */,
+				4BC168622E80DB1D000E05AC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4BC168662E80DB1D000E05AC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				4BC168672E80DB1D000E05AC /* My NotesTests */,
+			);
+			name = "My NotesTests";
+			packageProductDependencies = (
+			);
+			productName = "My NotesTests";
+			productReference = 4BC168642E80DB1D000E05AC /* My NotesTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		4BC1686D2E80DB1D000E05AC /* My NotesUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4BC1687F2E80DB1D000E05AC /* Build configuration list for PBXNativeTarget "My NotesUITests" */;
+			buildPhases = (
+				4BC1686A2E80DB1D000E05AC /* Sources */,
+				4BC1686B2E80DB1D000E05AC /* Frameworks */,
+				4BC1686C2E80DB1D000E05AC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4BC168702E80DB1D000E05AC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				4BC168712E80DB1D000E05AC /* My NotesUITests */,
+			);
+			name = "My NotesUITests";
+			packageProductDependencies = (
+			);
+			productName = "My NotesUITests";
+			productReference = 4BC1686E2E80DB1D000E05AC /* My NotesUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4BC168462E80DB1C000E05AC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 1640;
+				TargetAttributes = {
+					4BC1684D2E80DB1C000E05AC = {
+						CreatedOnToolsVersion = 16.4;
+					};
+					4BC168632E80DB1D000E05AC = {
+						CreatedOnToolsVersion = 16.4;
+						TestTargetID = 4BC1684D2E80DB1C000E05AC;
+					};
+					4BC1686D2E80DB1D000E05AC = {
+						CreatedOnToolsVersion = 16.4;
+						TestTargetID = 4BC1684D2E80DB1C000E05AC;
+					};
+				};
+			};
+			buildConfigurationList = 4BC168492E80DB1C000E05AC /* Build configuration list for PBXProject "My Notes" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4BC168452E80DB1C000E05AC;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4BC969CF2E83A93300B1259F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4BC1684F2E80DB1C000E05AC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4BC1684D2E80DB1C000E05AC /* My Notes */,
+				4BC168632E80DB1D000E05AC /* My NotesTests */,
+				4BC1686D2E80DB1D000E05AC /* My NotesUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4BC1684C2E80DB1C000E05AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4BC168622E80DB1D000E05AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4BC1686C2E80DB1D000E05AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4BC1684A2E80DB1C000E05AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4BC168562E80DB1C000E05AC /* LoginViewController.swift in Sources */,
+				4B7665332E813EDD0029B767 /* RegisterViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4BC168602E80DB1D000E05AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4BC1686A2E80DB1D000E05AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4BC168662E80DB1D000E05AC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4BC1684D2E80DB1C000E05AC /* My Notes */;
+			targetProxy = 4BC168652E80DB1D000E05AC /* PBXContainerItemProxy */;
+		};
+		4BC168702E80DB1D000E05AC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4BC1684D2E80DB1C000E05AC /* My Notes */;
+			targetProxy = 4BC1686F2E80DB1D000E05AC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4BC168782E80DB1D000E05AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "My Notes/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "mynotes.app.My-Notes";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4BC168792E80DB1D000E05AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "My Notes/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "mynotes.app.My-Notes";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4BC1687A2E80DB1D000E05AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		4BC1687B2E80DB1D000E05AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4BC1687D2E80DB1D000E05AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "mynotes.app.My-NotesTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/My Notes.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/My Notes";
+			};
+			name = Debug;
+		};
+		4BC1687E2E80DB1D000E05AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "mynotes.app.My-NotesTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/My Notes.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/My Notes";
+			};
+			name = Release;
+		};
+		4BC168802E80DB1D000E05AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "mynotes.app.My-NotesUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "My Notes";
+			};
+			name = Debug;
+		};
+		4BC168812E80DB1D000E05AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "mynotes.app.My-NotesUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "My Notes";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4BC168492E80DB1C000E05AC /* Build configuration list for PBXProject "My Notes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4BC1687A2E80DB1D000E05AC /* Debug */,
+				4BC1687B2E80DB1D000E05AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4BC168772E80DB1D000E05AC /* Build configuration list for PBXNativeTarget "My Notes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4BC168782E80DB1D000E05AC /* Debug */,
+				4BC168792E80DB1D000E05AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4BC1687C2E80DB1D000E05AC /* Build configuration list for PBXNativeTarget "My NotesTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4BC1687D2E80DB1D000E05AC /* Debug */,
+				4BC1687E2E80DB1D000E05AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4BC1687F2E80DB1D000E05AC /* Build configuration list for PBXNativeTarget "My NotesUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4BC168802E80DB1D000E05AC /* Debug */,
+				4BC168812E80DB1D000E05AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4BC969CF2E83A93300B1259F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4BC969D02E83A93300B1259F /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4BC969CF2E83A93300B1259F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4BC168462E80DB1C000E05AC /* Project object */;
+}
