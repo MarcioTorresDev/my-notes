@@ -57,6 +57,7 @@ class RegisterViewController: UIViewController {
         textField.placeholder = "Digite sua senha"
         textField.borderStyle = .roundedRect
         textField.isSecureTextEntry = true
+        textField.textContentType = .oneTimeCode
         textField.translatesAutoresizingMaskIntoConstraints = false
         return textField
     }()
