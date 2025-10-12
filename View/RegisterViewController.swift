@@ -10,6 +10,10 @@ import FirebaseAuth
 
 class RegisterViewController: UIViewController {
     
+    // MARK: - Instância da ViewModel
+    
+    private let viewModel = RegisterViewModel()
+    
     // MARK: - Elementos de UI
     
     // registerLabel
@@ -33,7 +37,7 @@ class RegisterViewController: UIViewController {
         return textField
     }()
     // birthdayTextField
-    private let birthdayTextField: UITextField = {
+    private let birthdayRegisterTextField: UITextField = {
         let textField = UITextField()
         textField.placeholder = "Digite sua data de nascimento"
         textField.borderStyle = .roundedRect
@@ -81,7 +85,7 @@ class RegisterViewController: UIViewController {
         
         setupViews()
         setupConstraints()
-        
+        configureActions()
     }
     
     // MARK: - setup Views
@@ -89,7 +93,7 @@ class RegisterViewController: UIViewController {
     private func setupViews() {
         view.addSubview(registerLabel)
         view.addSubview(nameRegisterTextField)
-        view.addSubview(birthdayTextField)
+        view.addSubview(birthdayRegisterTextField)
         view.addSubview(emailRegisterTextField)
         view.addSubview(passwordRegisterTextField)
         view.addSubview(saveButtonRegister)
@@ -114,13 +118,13 @@ class RegisterViewController: UIViewController {
             nameRegisterTextField.heightAnchor.constraint(equalToConstant: 50),
             
             // birthdayTextField
-            birthdayTextField.topAnchor.constraint(equalTo: nameRegisterTextField.bottomAnchor, constant: 20),
-            birthdayTextField.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
-            birthdayTextField.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
-            birthdayTextField.heightAnchor.constraint(equalToConstant: 50),
+            birthdayRegisterTextField.topAnchor.constraint(equalTo: nameRegisterTextField.bottomAnchor, constant: 20),
+            birthdayRegisterTextField.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
+            birthdayRegisterTextField.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
+            birthdayRegisterTextField.heightAnchor.constraint(equalToConstant: 50),
             
             // emailRegisterTextField
-            emailRegisterTextField.topAnchor.constraint(equalTo: birthdayTextField.bottomAnchor, constant: 20),
+            emailRegisterTextField.topAnchor.constraint(equalTo: birthdayRegisterTextField.bottomAnchor, constant: 20),
             emailRegisterTextField.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
             emailRegisterTextField.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
             emailRegisterTextField.heightAnchor.constraint(equalToConstant: 50),
@@ -139,4 +143,53 @@ class RegisterViewController: UIViewController {
         ])
     }
     
+    // MARK: - Configure Actions
+    
+    private func configureActions() {
+        saveButtonRegister.addTarget(self, action: #selector(saveButtonTapped), for: .touchUpInside)
+    }
+    
+    // MARK: - Ações
+    @objc private func saveButtonTapped() {
+        guard let name = nameRegisterTextField.text, !name.isEmpty,
+              let birthday = birthdayRegisterTextField.text, !birthday.isEmpty,
+              let email = emailRegisterTextField.text, !email.isEmpty,
+              let password = passwordRegisterTextField.text, !password.isEmpty else {
+            showAlert(title: "Atenção", message: "Preencha todos os campos")
+            return
+        }
+        
+        Task {
+            let result = await viewModel.createAccount(email: email, password: password)
+            switch result {
+            case .success:
+                DispatchQueue.main.async {
+                    self.showAlert(title: "Sucesso", message: "Cadastro realizado com sucesso!") {
+                        self.clearFields()
+                        self.navigationController?.popViewController(animated: true)
+                    }
+                }
+            case .failure(let error):
+                DispatchQueue.main.async {
+                    self.showAlert(title: "Erro", message: error.localizedDescription)
+                }
+            }
+        }
+    }
+    
+    // MARK: - Funções Auxiliares
+    private func showAlert(title: String, message: String, completion: (() -> Void)? = nil) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
+            completion?()
+        })
+        present(alert, animated: true)
+    }
+    
+    private func clearFields() {
+        nameRegisterTextField.text = ""
+        birthdayRegisterTextField.text = ""
+        emailRegisterTextField.text = ""
+        passwordRegisterTextField.text = ""
+    }
 }

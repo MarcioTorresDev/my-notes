@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4B5DEC882E9AA2B000EC8F20 /* HomeScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B5DEC872E9AA2AB00EC8F20 /* HomeScreenViewController.swift */; };
+		4B6017042E8B5DE9009F16D5 /* RegisterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B814C592E8505D1006B6804 /* RegisterViewModel.swift */; };
+		4B6017052E8B5DEE009F16D5 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B814C582E8505C8006B6804 /* LoginViewModel.swift */; };
+		4B6017062E8B5DF3009F16D5 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B814C572E8505BC006B6804 /* AuthService.swift */; };
 		4B7665332E813EDD0029B767 /* RegisterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B7665322E813ED80029B767 /* RegisterViewController.swift */; };
 		4BC168562E80DB1C000E05AC /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BC168552E80DB1C000E05AC /* LoginViewController.swift */; };
 		4BC969D12E83A93300B1259F /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 4BC969D02E83A93300B1259F /* FirebaseAuth */; };
@@ -30,6 +34,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		4B5DEC872E9AA2AB00EC8F20 /* HomeScreenViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScreenViewController.swift; sourceTree = "<group>"; };
 		4B7665322E813ED80029B767 /* RegisterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterViewController.swift; sourceTree = "<group>"; };
 		4B814C572E8505BC006B6804 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
 		4B814C582E8505C8006B6804 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
@@ -131,6 +136,7 @@
 		4BC168832E80DD78000E05AC /* View */ = {
 			isa = PBXGroup;
 			children = (
+				4B5DEC872E9AA2AB00EC8F20 /* HomeScreenViewController.swift */,
 				4B7665322E813ED80029B767 /* RegisterViewController.swift */,
 				4BC168552E80DB1C000E05AC /* LoginViewController.swift */,
 			);
@@ -294,6 +300,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4B6017062E8B5DF3009F16D5 /* AuthService.swift in Sources */,
+				4B5DEC882E9AA2B000EC8F20 /* HomeScreenViewController.swift in Sources */,
+				4B6017052E8B5DEE009F16D5 /* LoginViewModel.swift in Sources */,
+				4B6017042E8B5DE9009F16D5 /* RegisterViewModel.swift in Sources */,
 				4BC168562E80DB1C000E05AC /* LoginViewController.swift in Sources */,
 				4B7665332E813EDD0029B767 /* RegisterViewController.swift in Sources */,
 			);

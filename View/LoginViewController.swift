@@ -10,6 +10,10 @@ import FirebaseAuth
 
 class LoginViewController: UIViewController {
     
+    // MARK: - Instância da LoginViewModel
+    
+    private let viewModel = LoginViewModel()
+    
     // MARK: - Elementos
     
     // welcomeLabel
@@ -96,7 +100,6 @@ class LoginViewController: UIViewController {
         
         setupViews()
         setupConstraints()
-        
         configureActions()
         
     }
@@ -165,16 +168,58 @@ class LoginViewController: UIViewController {
     // MARK: - Configure Actions
     
     private func configureActions() {
+        loginButton.addTarget(self, action: #selector(loginButtonTapped), for: .touchUpInside)
         registerButton.addTarget(self, action: #selector(registerButtonTapped), for: .touchUpInside)
     }
     
     // MARK: - Ações
     
-    @objc private func registerButtonTapped() {
-        let vc = RegisterViewController()
-        navigationController?.pushViewController(vc, animated: true)
+    // Botão de login
+    @objc private func loginButtonTapped() {
+        guard let email = emailTextField.text, !email.isEmpty,
+              let password = passwordTextField.text, !password.isEmpty else {
+            showAlert(title: "Atenção", message: "Preencha todos os campos!")
+            return
+        }
+        
+        Task {
+            let result = await viewModel.accessAccount(email: email, password: password)
+            switch result {
+            case .success:
+                DispatchQueue.main.async {
+                    self.showAlert(title: "Sucesso", message: "Login realizado com sucesso!") {
+                        self.clearFields()
+                        let homeVC = HomeScreenViewController()
+                        self.navigationController?.pushViewController(homeVC, animated: true)
+                    }
+                }
+            case .failure(let error):
+                DispatchQueue.main.async {
+                    self.showAlert(title: "Erro", message: error.localizedDescription)
+                }
+            }
+        }
     }
     
-    // MARK: - Alertas
+    @objc private func registerButtonTapped() {
+        let registerVC = RegisterViewController()
+        navigationController?.pushViewController(registerVC, animated: true)
+    }
     
+    // MARK: - Funções Auxiliares
+    
+    /// Exibe alertas com opção de executar ação após o toque em "OK"
+    private func showAlert(title: String, message: String, completion: (() -> Void)? = nil) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
+            completion?()
+        })
+        present(alert, animated: true)
+    }
+    
+    /// Limpa os campos de texto
+    private func clearFields() {
+        emailTextField.text = ""
+        passwordTextField.text = ""
+    }
 }

@@ -1,0 +1,18 @@
+# Xcode
+DerivedData/
+build/
+*.xcuserdatad
+*.xccheckout
+*.xcscmblueprint
+xcuserdata/
+*.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+
+# Swift Package Manager
+/.build/
+/Packages/
+
+# CocoaPods
+Pods/
+
+# Outros
+.DS_Store
