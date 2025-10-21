@@ -15,7 +15,7 @@ class AuthService {
         return result.user
     }
     
-    func loginUser(email: String, password: String) async throws -> FirebaseAuth.User {
+    func loginUSer(email: String, password: String) async throws -> FirebaseAuth.User {
         let result = try await Auth.auth().signIn(withEmail: email, password: password)
         return result.user
     }

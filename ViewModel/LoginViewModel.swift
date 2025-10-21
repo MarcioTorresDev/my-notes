@@ -17,7 +17,7 @@ class LoginViewModel {
     
     func accessAccount(email: String, password: String) async -> Result<Void, Error> {
         do {
-            _ = try await authService.loginUser(email: email, password: password)
+            _ = try await authService.loginUSer(email: email, password: password)
             return .success(())
         } catch {
             return .failure(error)

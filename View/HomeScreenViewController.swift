@@ -10,6 +10,11 @@ import FirebaseAuth
 
 class HomeScreenViewController: UIViewController {
     
+    // MARK: - Evita que o teclado cubra os campos na tela
+    
+    private let scrollView = UIScrollView()
+    private let contentView = UIView()
+    
     // MARK: - Elementos de UI
     
     private let welcomehomeScreenLabel: UILabel = {
@@ -30,17 +35,47 @@ class HomeScreenViewController: UIViewController {
         
         setupViews()
         setupConstraints()
+        hideKeyboardWhenTappedAround()
+        
+        // Observadores do teclado
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow), name: UIResponder.keyboardWillShowNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide), name: UIResponder.keyboardWillHideNotification, object: nil)
+        
     }
     
     // MARK: - Setup Views
     
     private func setupViews() {
-        view.addSubview(welcomehomeScreenLabel)
+        
+        view.addSubview(scrollView)
+        scrollView.addSubview(contentView)
+        
+        contentView.addSubview(welcomehomeScreenLabel)
+        
     }
     
     // MARK: - Setup Constraints
     
     private func setupConstraints() {
+        
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        contentView.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            
+            scrollView.topAnchor.constraint(equalTo: view.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            
+            contentView.topAnchor.constraint(equalTo: scrollView.topAnchor),
+            contentView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
+            contentView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor),
+            contentView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor),
+            
+            contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor)
+        ])
+        
         NSLayoutConstraint.activate([
             
             // welcomehomeScreenLabel
@@ -51,6 +86,24 @@ class HomeScreenViewController: UIViewController {
         ])
     }
     
+    // MARK: - Observadores do teclado
+    @objc private func keyboardWillShow(_ notification: Notification) {
+        guard let keyboardFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+        scrollView.contentInset.bottom = keyboardFrame.height
+    }
+    
+    @objc private func keyboardWillHide(_ notification: Notification) {
+        scrollView.contentInset.bottom = 0
+    }
+    
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    }
+    
 }
+
+
+
+
 
 

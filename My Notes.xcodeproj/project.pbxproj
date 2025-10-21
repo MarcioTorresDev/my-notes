@@ -14,6 +14,7 @@
 		4B7665332E813EDD0029B767 /* RegisterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B7665322E813ED80029B767 /* RegisterViewController.swift */; };
 		4BC168562E80DB1C000E05AC /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BC168552E80DB1C000E05AC /* LoginViewController.swift */; };
 		4BC969D12E83A93300B1259F /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 4BC969D02E83A93300B1259F /* FirebaseAuth */; };
+		4BFB80A02EA52B2B0025D593 /* UIViewController+KeyboardDismiss.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BFB809F2EA527870025D593 /* UIViewController+KeyboardDismiss.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -43,6 +44,7 @@
 		4BC168552E80DB1C000E05AC /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
 		4BC168642E80DB1D000E05AC /* My NotesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "My NotesTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		4BC1686E2E80DB1D000E05AC /* My NotesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "My NotesUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4BFB809F2EA527870025D593 /* UIViewController+KeyboardDismiss.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+KeyboardDismiss.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -105,6 +107,7 @@
 		4BC168452E80DB1C000E05AC = {
 			isa = PBXGroup;
 			children = (
+				4BFB809E2EA5277B0025D593 /* Extensions */,
 				4BC168842E80DD7F000E05AC /* ViewModel */,
 				4BC168832E80DD78000E05AC /* View */,
 				4BC168822E80DD6F000E05AC /* Model */,
@@ -150,6 +153,14 @@
 				4B814C582E8505C8006B6804 /* LoginViewModel.swift */,
 			);
 			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		4BFB809E2EA5277B0025D593 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				4BFB809F2EA527870025D593 /* UIViewController+KeyboardDismiss.swift */,
+			);
+			path = Extensions;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -300,6 +311,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4BFB80A02EA52B2B0025D593 /* UIViewController+KeyboardDismiss.swift in Sources */,
 				4B6017062E8B5DF3009F16D5 /* AuthService.swift in Sources */,
 				4B5DEC882E9AA2B000EC8F20 /* HomeScreenViewController.swift in Sources */,
 				4B6017052E8B5DEE009F16D5 /* LoginViewModel.swift in Sources */,

@@ -10,6 +10,11 @@ import FirebaseAuth
 
 class RegisterViewController: UIViewController {
     
+    // MARK: - Evita que o teclado cubra os campos na tela
+    
+    private let scrollView = UIScrollView()
+    private let contentView = UIView()
+    
     // MARK: - Instância da ViewModel
     
     private let viewModel = RegisterViewModel()
@@ -86,110 +91,161 @@ class RegisterViewController: UIViewController {
         setupViews()
         setupConstraints()
         configureActions()
+        hideKeyboardWhenTappedAround()
+        
+        // Observadores do teclado
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow), name: UIResponder.keyboardWillShowNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide), name: UIResponder.keyboardWillHideNotification, object: nil)
+        
     }
     
     // MARK: - setup Views
     
     private func setupViews() {
-        view.addSubview(registerLabel)
-        view.addSubview(nameRegisterTextField)
-        view.addSubview(birthdayRegisterTextField)
-        view.addSubview(emailRegisterTextField)
-        view.addSubview(passwordRegisterTextField)
-        view.addSubview(saveButtonRegister)
+        
+        view.addSubview(scrollView)
+        scrollView.addSubview(contentView)
+        
+        contentView.addSubview(registerLabel)
+        contentView.addSubview(nameRegisterTextField)
+        contentView.addSubview(birthdayRegisterTextField)
+        contentView.addSubview(emailRegisterTextField)
+        contentView.addSubview(passwordRegisterTextField)
+        contentView.addSubview(saveButtonRegister)
         
     }
     
     // MARK: - setup Constraints
     
     private func setupConstraints() {
+        
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        contentView.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            
+            scrollView.topAnchor.constraint(equalTo: view.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            
+            contentView.topAnchor.constraint(equalTo: scrollView.topAnchor),
+            contentView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
+            contentView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor),
+            contentView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor),
+            
+            contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor)
+        ])
+        
         NSLayoutConstraint.activate([
             
             // registerLabel
-            registerLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 30),
-            registerLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
-            registerLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
+            registerLabel.topAnchor.constraint(equalTo: contentView.safeAreaLayoutGuide.topAnchor, constant: 30),
+            registerLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 30),
+            registerLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -30),
             registerLabel.heightAnchor.constraint(equalToConstant: 50),
             
             // nameRegisterTextField
             nameRegisterTextField.topAnchor.constraint(equalTo: registerLabel.bottomAnchor, constant: 20),
-            nameRegisterTextField.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
-            nameRegisterTextField.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
+            nameRegisterTextField.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 30),
+            nameRegisterTextField.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -30),
             nameRegisterTextField.heightAnchor.constraint(equalToConstant: 50),
             
             // birthdayTextField
             birthdayRegisterTextField.topAnchor.constraint(equalTo: nameRegisterTextField.bottomAnchor, constant: 20),
-            birthdayRegisterTextField.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
-            birthdayRegisterTextField.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
+            birthdayRegisterTextField.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 30),
+            birthdayRegisterTextField.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -30),
             birthdayRegisterTextField.heightAnchor.constraint(equalToConstant: 50),
             
             // emailRegisterTextField
             emailRegisterTextField.topAnchor.constraint(equalTo: birthdayRegisterTextField.bottomAnchor, constant: 20),
-            emailRegisterTextField.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
-            emailRegisterTextField.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
+            emailRegisterTextField.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 30),
+            emailRegisterTextField.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -30),
             emailRegisterTextField.heightAnchor.constraint(equalToConstant: 50),
             
             // passwordRegisterTextField
             passwordRegisterTextField.topAnchor.constraint(equalTo: emailRegisterTextField.bottomAnchor, constant: 20),
-            passwordRegisterTextField.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
-            passwordRegisterTextField.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
+            passwordRegisterTextField.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 30),
+            passwordRegisterTextField.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -30),
             passwordRegisterTextField.heightAnchor.constraint(equalToConstant: 50),
             
             // saveButtonRegister
             saveButtonRegister.topAnchor.constraint(equalTo: passwordRegisterTextField.bottomAnchor, constant: 20),
-            saveButtonRegister.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
-            saveButtonRegister.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
+            saveButtonRegister.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 30),
+            saveButtonRegister.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -30),
             saveButtonRegister.heightAnchor.constraint(equalToConstant: 50),
+            
+            saveButtonRegister.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -32)
+
         ])
     }
     
-    // MARK: - Configure Actions
+    // MARK: - ConfigureActions
     
     private func configureActions() {
         saveButtonRegister.addTarget(self, action: #selector(saveButtonTapped), for: .touchUpInside)
     }
     
     // MARK: - Ações
+    
     @objc private func saveButtonTapped() {
         guard let name = nameRegisterTextField.text, !name.isEmpty,
               let birthday = birthdayRegisterTextField.text, !birthday.isEmpty,
               let email = emailRegisterTextField.text, !email.isEmpty,
               let password = passwordRegisterTextField.text, !password.isEmpty else {
-            showAlert(title: "Atenção", message: "Preencha todos os campos")
+            showAlert(title: "Erro", message: "Preencha todos os campos")
             return
         }
         
         Task {
             let result = await viewModel.createAccount(email: email, password: password)
-            switch result {
-            case .success:
-                DispatchQueue.main.async {
-                    self.showAlert(title: "Sucesso", message: "Cadastro realizado com sucesso!") {
-                        self.clearFields()
+            
+            DispatchQueue.main.async {
+                switch result {
+                case .success:
+                    self.showAlert(title: "Sucesso", message: "Conta criada com sucesso") {
+                        self.clearTextFields()
                         self.navigationController?.popViewController(animated: true)
                     }
-                }
-            case .failure(let error):
-                DispatchQueue.main.async {
+                    
+                case .failure(let error):
                     self.showAlert(title: "Erro", message: error.localizedDescription)
                 }
             }
         }
     }
     
-    // MARK: - Funções Auxiliares
+    // MARK: - Funções auxiliares
+    
+    // Alerta
     private func showAlert(title: String, message: String, completion: (() -> Void)? = nil) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
-            completion?()
-        })
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completion?() })
         present(alert, animated: true)
     }
     
-    private func clearFields() {
+    // Limpa os campos
+    private func clearTextFields() {
         nameRegisterTextField.text = ""
         birthdayRegisterTextField.text = ""
         emailRegisterTextField.text = ""
         passwordRegisterTextField.text = ""
     }
+    
+    // MARK: - Observadores do teclado
+    @objc private func keyboardWillShow(_ notification: Notification) {
+        guard let keyboardFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+        scrollView.contentInset.bottom = keyboardFrame.height
+    }
+    
+    @objc private func keyboardWillHide(_ notification: Notification) {
+        scrollView.contentInset.bottom = 0
+    }
+    
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    }
+    
 }
+
+
